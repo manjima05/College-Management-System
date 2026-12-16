@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Teacher Dashboard</title>
+  </head>
+  <body>
+    <h2>Welcome, {{ teacher.full_name }}</h2>
+
+    {% if messages %} {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %} {% endif %}
+
+    <h3>My Profile</h3>
+
+    <p>Employee ID: {{ teacher.employee_id }}</p>
+    <p>Full Name: {{ teacher.full_name }}</p>
+    <p>Department: {{ teacher.department }}</p>
+    <p>Date of Birth: {{ teacher.date_of_birth }}</p>
+    <p>Gender: {{ teacher.gender }}</p>
+    <p>Phone Number: {{ teacher.phone_number }}</p>
+    <p>Address: {{ teacher.address }}</p>
+    <p>Joining Date: {{ teacher.joining_date }}</p>
+
+    <h3>Attendance Management</h3>
+
+    <a href="{% url 'mark_attendance' %}"> Mark Student Attendance </a>
+
+    <h3>Edit Profile</h3>
+
+    <a href="{% url 'teacher_profile_edit' %}"> Edit My Profile </a>
+
+    <h3>Logout</h3>
+
+    <form method="POST" action="{% url 'teacher_logout' %}">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+  </body>
+</html>

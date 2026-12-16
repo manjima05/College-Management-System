@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Login</title>
+  </head>
+  <body>
+    <h2>Student Login</h2>
+
+    {% if messages %} {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %} {% endif %}
+
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>
+      Don't have an account?
+      <a href="{% url 'student_register' %}"> Register Here </a>
+    </p>
+  </body>
+</html>

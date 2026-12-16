@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Teacher Profile</title>
+  </head>
+  <body>
+    <h2>Edit My Profile</h2>
+
+    {% if messages %} {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %} {% endif %}
+
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+
+      <button type="submit">Update Profile</button>
+    </form>
+
+    <br />
+
+    <a href="{% url 'teacher_dashboard' %}"> Back to Dashboard </a>
+  </body>
+</html>

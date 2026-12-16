@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Dashboard</title>
+  </head>
+  <body>
+    <h2>Welcome, {{ student.full_name }}</h2>
+
+    {% if messages %} {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %} {% endif %}
+
+    <h3>My Profile</h3>
+
+    <p>Admission Number: {{ student.admission_number }}</p>
+    <p>Full Name: {{ student.full_name }}</p>
+    <p>Department: {{ student.department }}</p>
+    <p>Course: {{ student.course }}</p>
+    <p>Semester: {{ student.semester }}</p>
+    <p>Phone Number: {{ student.phone_number }}</p>
+    <p>Address: {{ student.address }}</p>
+
+    <h3>Attendance</h3>
+
+    <a href="{% url 'student_attendance_history' %}"> View My Attendance </a>
+
+    <h3>Edit Profile</h3>
+
+    <a href="{% url 'student_profile_edit' %}"> Edit My Profile </a>
+
+    <h3>Fee Details</h3>
+
+    <a href="{% url 'student_fee_details' %}"> View My Fee Details </a>
+
+    <h3>Logout</h3>
+
+    <form method="POST" action="{% url 'student_logout' %}">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Create Teacher</title>
+  </head>
+  <body>
+    <h2>Create Teacher Account</h2>
+
+    {% if messages %} {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %} {% endif %}
+
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+
+      <button type="submit">Create Teacher</button>
+    </form>
+  </body>
+</html>

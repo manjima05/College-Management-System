@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Attendance</title>
+  </head>
+  <body>
+    <h2>My Attendance History</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+
+      {% for attendance in attendance_records %}
+      <tr>
+        <td>{{ attendance.date }}</td>
+        <td>{{ attendance.status }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="2">No attendance records found.</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br />
+
+    <a href="{% url 'student_dashboard' %}"> Back to Dashboard </a>
+  </body>
+</html>
