@@ -8,9 +8,8 @@ from .models import (
 )
 
 
-# ==============================
 # 1. STUDENT REGISTRATION FORM
-# ==============================
+
 
 class StudentRegistrationForm(forms.ModelForm):
 
@@ -40,6 +39,7 @@ class StudentRegistrationForm(forms.ModelForm):
             'department',
             'course',
             'semester',
+            'photo',
         ]
 
         widgets = {
@@ -77,9 +77,7 @@ class StudentRegistrationForm(forms.ModelForm):
         return email
 
 
-# ==============================
 # 2. TEACHER CREATION FORM
-# ==============================
 
 class TeacherCreationForm(forms.ModelForm):
 
@@ -108,6 +106,7 @@ class TeacherCreationForm(forms.ModelForm):
             'address',
             'department',
             'joining_date',
+            'photo',
         ]
 
         widgets = {
@@ -148,9 +147,7 @@ class TeacherCreationForm(forms.ModelForm):
         return email
 
 
-# ==============================
 # 3. ATTENDANCE FORM
-# ==============================
 
 class AttendanceForm(forms.ModelForm):
 
@@ -193,9 +190,7 @@ class AttendanceForm(forms.ModelForm):
             )
 
 
-# ==============================
 # 4. STUDENT PROFILE EDIT FORM
-# ==============================
 
 class StudentProfileEditForm(forms.ModelForm):
 
@@ -209,6 +204,7 @@ class StudentProfileEditForm(forms.ModelForm):
             'gender',
             'phone_number',
             'address',
+            'photo',
         ]
 
         widgets = {
@@ -218,9 +214,7 @@ class StudentProfileEditForm(forms.ModelForm):
         }
 
 
-# ==============================
 # 5. TEACHER PROFILE EDIT FORM
-# ==============================
 
 class TeacherProfileEditForm(forms.ModelForm):
 
@@ -234,6 +228,7 @@ class TeacherProfileEditForm(forms.ModelForm):
             'gender',
             'phone_number',
             'address',
+            'photo',
         ]
 
         widgets = {

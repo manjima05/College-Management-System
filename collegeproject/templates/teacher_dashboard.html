@@ -12,6 +12,18 @@
 
     <h3>My Profile</h3>
 
+    {% if teacher.photo %}
+    <img
+      src="{{ teacher.photo.url }}"
+      alt="Teacher Profile Photo"
+      width="150"
+      height="150"
+      style="object-fit: cover"
+    />
+    {% else %}
+    <p>No profile photo uploaded.</p>
+    {% endif %}
+
     <p>Employee ID: {{ teacher.employee_id }}</p>
     <p>Full Name: {{ teacher.full_name }}</p>
     <p>Department: {{ teacher.department }}</p>

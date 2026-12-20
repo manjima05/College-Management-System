@@ -7,7 +7,6 @@ from django.core.exceptions import ValidationError
 from django.db.models import Sum
 from django.utils import timezone
 
-
 # ==============================
 # 1. DEPARTMENT MODEL
 # ==============================
@@ -25,7 +24,6 @@ class Department(models.Model):
 
     def __str__(self):
         return self.department_name
-
 
 # ==============================
 # 2. COURSE MODEL
@@ -78,7 +76,6 @@ class Course(models.Model):
     def __str__(self):
         return self.course_name
 
-
 # ==============================
 # 3. STUDENT MODEL
 # ==============================
@@ -98,6 +95,13 @@ class Student(models.Model):
     )
 
     full_name = models.CharField(max_length=100)
+
+    # Student profile photo
+    photo = models.ImageField(
+        upload_to='students/',
+        blank=True,
+        null=True
+    )
 
     date_of_birth = models.DateField()
 
@@ -164,7 +168,10 @@ class Student(models.Model):
                 and course_department != self.department_id
             ):
                 raise ValidationError({
-                    'course': 'Selected course does not belong to this department.'
+                    'course': (
+                        'Selected course does not belong '
+                        'to this department.'
+                    )
                 })
 
         # Protect existing academic records.
@@ -192,7 +199,6 @@ class Student(models.Model):
     def __str__(self):
         return self.full_name
 
-
 # ==============================
 # 4. TEACHER MODEL
 # ==============================
@@ -218,6 +224,13 @@ class Teacher(models.Model):
 
     full_name = models.CharField(max_length=100)
 
+    # Teacher profile photo
+    photo = models.ImageField(
+        upload_to='teachers/',
+        blank=True,
+        null=True
+    )
+
     date_of_birth = models.DateField()
 
     gender = models.CharField(
@@ -240,6 +253,7 @@ class Teacher(models.Model):
     def clean(self):
         super().clean()
 
+        # One user cannot be both student and teacher.
         if self.user_id and Student.objects.filter(
             user_id=self.user_id
         ).exists():
@@ -267,7 +281,6 @@ class Teacher(models.Model):
 
     def __str__(self):
         return self.full_name
-
 
 # ==============================
 # 5. ATTENDANCE MODEL
@@ -349,7 +362,6 @@ class Attendance(models.Model):
             f'{self.date} - {self.status}'
         )
 
-
 # ==============================
 # 6. FEE STRUCTURE MODEL
 # ==============================
@@ -408,7 +420,6 @@ class FeeStructure(models.Model):
     def __str__(self):
         return f'{self.course.course_name} - {self.fee_name}'
 
-
 # ==============================
 # 7. STUDENT FEE MODEL
 # ==============================
@@ -427,12 +438,10 @@ class StudentFee(models.Model):
         related_name='student_fees'
     )
 
-    # Automatically copied from FeeStructure.
+    # Snapshot of assigned fee amount.
     total_amount = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        blank=True,
-        default=None,
         validators=[MinValueValidator(Decimal('0.01'))]
     )
 
@@ -451,7 +460,6 @@ class StudentFee(models.Model):
     def clean(self):
         super().clean()
 
-        # Check whether fee belongs to student's course.
         if self.student_id and self.fee_structure_id:
 
             student_course = Student.objects.filter(
@@ -474,7 +482,6 @@ class StudentFee(models.Model):
                     )
                 })
 
-        # Protect existing fee assignment.
         if self.pk:
             old = StudentFee.objects.get(pk=self.pk)
 
@@ -496,12 +503,13 @@ class StudentFee(models.Model):
 
         with transaction.atomic():
 
-            if (
-                not self.pk
-                and self.total_amount is None
-                and self.fee_structure_id
-            ):
-                self.total_amount = self.fee_structure.amount
+            if not self.pk and self.fee_structure_id:
+
+                fee_structure = FeeStructure.objects.get(
+                    pk=self.fee_structure_id
+                )
+
+                self.total_amount = fee_structure.amount
 
             self.full_clean()
             super().save(*args, **kwargs)
@@ -535,7 +543,6 @@ class StudentFee(models.Model):
             f'{self.student.full_name} - '
             f'{self.fee_structure.fee_name}'
         )
-
 
 # ==============================
 # 8. FEE PAYMENT MODEL
@@ -654,7 +661,6 @@ class FeePayment(models.Model):
                         'Cancelled payment cannot be modified.'
                     )
 
-                # Payment details are permanent.
                 if (
                     old.student_fee_id != self.student_fee_id
                     or old.amount != self.amount

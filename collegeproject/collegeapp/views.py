@@ -22,18 +22,14 @@ from .models import (
 )
 
 
-# ==============================
 # ADMIN CHECK
-# ==============================
 
 def is_admin(user):
 
     return user.is_authenticated and user.is_superuser
 
 
-# ==============================
 # STUDENT MODULE
-# ==============================
 
 # Student Registration
 
@@ -41,7 +37,10 @@ def student_register(request):
 
     if request.method == 'POST':
 
-        form = StudentRegistrationForm(request.POST)
+        form = StudentRegistrationForm(
+            request.POST,
+            request.FILES
+        )
 
         if form.is_valid():
 
@@ -176,6 +175,7 @@ def student_profile_edit(request):
 
         form = StudentProfileEditForm(
             request.POST,
+            request.FILES,
             instance=student
         )
 
@@ -265,9 +265,7 @@ def student_attendance_history(request):
     )
 
 
-# ==============================
 # ADMIN MODULE
-# ==============================
 
 # Teacher Creation
 
@@ -279,7 +277,10 @@ def teacher_create(request):
 
     if request.method == 'POST':
 
-        form = TeacherCreationForm(request.POST)
+        form = TeacherCreationForm(
+            request.POST,
+            request.FILES
+        )
 
         if form.is_valid():
 
@@ -328,9 +329,7 @@ def teacher_create(request):
     )
 
 
-# ==============================
 # TEACHER MODULE
-# ==============================
 
 # Teacher Login
 
@@ -404,6 +403,7 @@ def teacher_profile_edit(request):
 
         form = TeacherProfileEditForm(
             request.POST,
+            request.FILES,
             instance=teacher
         )
 
@@ -445,9 +445,7 @@ def teacher_logout(request):
     return redirect('teacher_dashboard')
 
 
-# ==============================
 # ATTENDANCE MODULE
-# ==============================
 
 # Mark Student Attendance
 

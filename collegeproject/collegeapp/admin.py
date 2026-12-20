@@ -14,9 +14,7 @@ from .models import (
 )
 
 
-# ==============================
 # 1. DEPARTMENT ADMIN
-# ==============================
 
 @admin.register(Department)
 class DepartmentAdmin(admin.ModelAdmin):
@@ -31,9 +29,7 @@ class DepartmentAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================
 # 2. COURSE ADMIN
-# ==============================
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
@@ -54,9 +50,7 @@ class CourseAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================
 # 3. STUDENT ADMIN
-# ==============================
 
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
@@ -83,9 +77,7 @@ class StudentAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================
 # 4. TEACHER ADMIN
-# ==============================
 
 @admin.register(Teacher)
 class TeacherAdmin(admin.ModelAdmin):
@@ -108,9 +100,7 @@ class TeacherAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================
 # 5. ATTENDANCE ADMIN
-# ==============================
 
 @admin.register(Attendance)
 class AttendanceAdmin(admin.ModelAdmin):
@@ -134,9 +124,7 @@ class AttendanceAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================
 # 6. FEE STRUCTURE ADMIN
-# ==============================
 
 @admin.register(FeeStructure)
 class FeeStructureAdmin(admin.ModelAdmin):
@@ -159,9 +147,7 @@ class FeeStructureAdmin(admin.ModelAdmin):
     )
 
 
-# ==============================
 # 7. STUDENT FEE ADMIN
-# ==============================
 
 @admin.register(StudentFee)
 class StudentFeeAdmin(admin.ModelAdmin):
@@ -296,9 +282,7 @@ class StudentFeeAdmin(admin.ModelAdmin):
         )
 
 
-# ==============================
 # 8. FEE PAYMENT ADMIN
-# ==============================
 
 @admin.register(FeePayment)
 class FeePaymentAdmin(admin.ModelAdmin):

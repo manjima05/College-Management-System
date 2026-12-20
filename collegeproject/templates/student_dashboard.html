@@ -3,6 +3,7 @@
   <head>
     <title>Student Dashboard</title>
   </head>
+
   <body>
     <h2>Welcome, {{ student.full_name }}</h2>
 
@@ -12,12 +13,35 @@
 
     <h3>My Profile</h3>
 
+    <!-- Student Profile Photo -->
+    {% if student.photo %}
+    <img
+      src="{{ student.photo.url }}"
+      alt="Student Profile Photo"
+      width="150"
+      height="150"
+      style="object-fit: cover"
+    />
+    {% else %}
+    <p>No profile photo uploaded.</p>
+    {% endif %}
+
     <p>Admission Number: {{ student.admission_number }}</p>
+
     <p>Full Name: {{ student.full_name }}</p>
+
+    <p>Date of Birth: {{ student.date_of_birth }}</p>
+
+    <p>Gender: {{ student.gender }}</p>
+
     <p>Department: {{ student.department }}</p>
+
     <p>Course: {{ student.course }}</p>
+
     <p>Semester: {{ student.semester }}</p>
+
     <p>Phone Number: {{ student.phone_number }}</p>
+
     <p>Address: {{ student.address }}</p>
 
     <h3>Attendance</h3>
