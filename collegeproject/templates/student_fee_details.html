@@ -1,14 +1,17 @@
+{% load static %}
 <!doctype html>
 <html>
   <head>
     <title>My Fee Details</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
-  <body>
+
+  <body class="table-page">
     <h2>My Fee Details</h2>
 
     <h3>Fee Information</h3>
 
-    <table border="1" cellpadding="10">
+    <table>
       <tr>
         <th>Fee Name</th>
         <th>Academic Year</th>
@@ -36,7 +39,7 @@
 
     <h3>Payment History</h3>
 
-    <table border="1" cellpadding="10">
+    <table>
       <tr>
         <th>Fee Name</th>
         <th>Amount</th>
@@ -51,7 +54,6 @@
         <td>{{ payment.amount }}</td>
         <td>{{ payment.payment_date }}</td>
         <td>{{ payment.transaction_id }}</td>
-
         <td>
           {% if payment.is_cancelled %} Cancelled {% else %} Successful {% endif
           %}
@@ -64,8 +66,6 @@
       {% endfor %}
     </table>
 
-    <br />
-
-    <a href="{% url 'student_dashboard' %}"> Back to Dashboard </a>
+    <a href="{% url 'student_dashboard' %}">Back to Dashboard</a>
   </body>
 </html>

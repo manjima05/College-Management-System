@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f6fb;
+  color: #263449;
+  min-height: 100vh;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+/* Headings */
+
+h2 {
+  color: #173b70;
+  font-size: 28px;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+h3 {
+  color: #244d80;
+  font-size: 19px;
+  margin-top: 28px;
+  margin-bottom: 15px;
+}
+
+/* Forms */
+
+form {
+  background: #ffffff;
+  max-width: 550px;
+  margin: 20px auto;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 5px 22px rgba(25, 55, 90, 0.08);
+}
+
+form p {
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: #344967;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #3478d4;
+  box-shadow: 0 0 0 3px rgba(52, 120, 212, 0.12);
+}
+
+/* Buttons */
+
+button {
+  background: #2366bd;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #174c91;
+  transform: translateY(-1px);
+}
+
+/* Links */
+
+a {
+  color: #2366bd;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #123e78;
+  text-decoration: underline;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin: 20px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(25, 55, 90, 0.06);
+}
+
+th {
+  background: #204f88;
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: #f4f8ff;
+}
+
+/* Profile images */
+
+img {
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Messages */
+
+body p {
+  overflow-wrap: anywhere;
+}
+
+/* Dashboard pages */
+
+body.student-dashboard,
+body.teacher-dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.student-dashboard h2,
+.teacher-dashboard h2 {
+  background: #204f88;
+  color: white;
+  padding: 25px;
+  border-radius: 13px;
+}
+
+.student-dashboard h3,
+.teacher-dashboard h3 {
+  background: white;
+  padding: 17px 20px;
+  border-left: 5px solid #3478d4;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(25, 55, 90, 0.05);
+}
+
+.student-dashboard p,
+.teacher-dashboard p {
+  background: white;
+  padding: 12px 18px;
+  margin: 7px 0;
+  border-radius: 7px;
+}
+
+.student-dashboard img,
+.teacher-dashboard img {
+  width: 150px;
+  height: 150px;
+  margin: 10px 0 18px;
+}
+
+.student-dashboard > a,
+.teacher-dashboard > a {
+  display: inline-block;
+  background: white;
+  padding: 12px 18px;
+  border: 1px solid #dce5f0;
+  border-radius: 8px;
+  margin: 5px 5px 10px 0;
+}
+
+.student-dashboard > form,
+.teacher-dashboard > form {
+  margin: 12px 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Login and registration */
+
+body.login-page,
+body.register-page,
+body.form-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body.login-page h2,
+body.register-page h2,
+body.form-page h2 {
+  margin-top: 15px;
+  text-align: center;
+}
+
+body.login-page > p,
+body.register-page > p {
+  margin-top: 15px;
+}
+
+/* Attendance and fee pages */
+
+body.table-page {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+body.table-page h2 {
+  text-align: center;
+}
+
+body.table-page > a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 18px;
+  background: #e4efff;
+  border-radius: 8px;
+}
+
+/* Form pages */
+
+body.form-page > a {
+  margin-top: 15px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  form {
+    width: 100%;
+    padding: 22px 16px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .student-dashboard h2,
+  .teacher-dashboard h2 {
+    padding: 18px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}

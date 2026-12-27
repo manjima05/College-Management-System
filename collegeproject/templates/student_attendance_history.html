@@ -1,12 +1,14 @@
+{% load static %}
 <!doctype html>
 <html>
   <head>
     <title>My Attendance</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
-  <body>
+  <body class="table-page">
     <h2>My Attendance History</h2>
 
-    <table border="1" cellpadding="10">
+    <table>
       <tr>
         <th>Date</th>
         <th>Status</th>
@@ -24,8 +26,6 @@
       {% endfor %}
     </table>
 
-    <br />
-
-    <a href="{% url 'student_dashboard' %}"> Back to Dashboard </a>
+    <a href="{% url 'student_dashboard' %}">Back to Dashboard</a>
   </body>
 </html>

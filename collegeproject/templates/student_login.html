@@ -1,9 +1,12 @@
+{% load static %}
 <!doctype html>
 <html>
   <head>
     <title>Student Login</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
-  <body>
+
+  <body class="login-page">
     <h2>Student Login</h2>
 
     {% if messages %} {% for message in messages %}
@@ -11,14 +14,29 @@
     {% endfor %} {% endif %}
 
     <form method="POST">
-      {% csrf_token %} {{ form.as_p }}
+      {% csrf_token %}
+
+      <p>
+        {{ form.username.label_tag }} {{ form.username }} {{
+        form.username.errors }}
+      </p>
+
+      <p>
+        {{ form.password.label_tag }} {{ form.password }}
+        <button type="button" id="togglePassword" aria-label="Show password">
+          👁
+        </button>
+        {{ form.password.errors }}
+      </p>
 
       <button type="submit">Login</button>
     </form>
 
     <p>
       Don't have an account?
-      <a href="{% url 'student_register' %}"> Register Here </a>
+      <a href="{% url 'student_register' %}">Register Here</a>
     </p>
+
+    <script src="{% static 'js/password_toggle.js' %}"></script>
   </body>
 </html>

@@ -4,9 +4,7 @@ from . import views
 
 urlpatterns = [
 
-    # ==============================
     # STUDENT URLS
-    # ==============================
 
     path(
         'student/register/',
@@ -51,9 +49,7 @@ urlpatterns = [
     ),
 
 
-    # ==============================
     # ADMIN URLS
-    # ==============================
 
     path(
         'admin/teacher/create/',
@@ -62,9 +58,7 @@ urlpatterns = [
     ),
 
 
-    # ==============================
     # TEACHER URLS
-    # ==============================
 
     path(
         'teacher/login/',
@@ -91,9 +85,7 @@ urlpatterns = [
     ),
 
 
-    # ==============================
     # ATTENDANCE URLS
-    # ==============================
 
     path(
         'teacher/attendance/mark/',

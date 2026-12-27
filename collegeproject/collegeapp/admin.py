@@ -1,6 +1,4 @@
 from django.contrib import admin
-from django.urls import path, reverse
-from django.http import JsonResponse
 
 from .models import (
     Department,
@@ -12,7 +10,6 @@ from .models import (
     StudentFee,
     FeePayment
 )
-
 
 # 1. DEPARTMENT ADMIN
 
@@ -27,7 +24,6 @@ class DepartmentAdmin(admin.ModelAdmin):
     search_fields = (
         'department_name',
     )
-
 
 # 2. COURSE ADMIN
 
@@ -48,7 +44,6 @@ class CourseAdmin(admin.ModelAdmin):
     search_fields = (
         'course_name',
     )
-
 
 # 3. STUDENT ADMIN
 
@@ -76,7 +71,6 @@ class StudentAdmin(admin.ModelAdmin):
         'phone_number'
     )
 
-
 # 4. TEACHER ADMIN
 
 @admin.register(Teacher)
@@ -99,7 +93,6 @@ class TeacherAdmin(admin.ModelAdmin):
         'employee_id'
     )
 
-
 # 5. ATTENDANCE ADMIN
 
 @admin.register(Attendance)
@@ -115,14 +108,17 @@ class AttendanceAdmin(admin.ModelAdmin):
 
     list_filter = (
         'date',
-        'status'
+        'status',
+        'student__department'
     )
 
     search_fields = (
         'student__full_name',
+        'student__admission_number',
         'teacher__full_name'
     )
 
+    date_hierarchy = 'date'
 
 # 6. FEE STRUCTURE ADMIN
 
@@ -144,8 +140,8 @@ class FeeStructureAdmin(admin.ModelAdmin):
 
     search_fields = (
         'fee_name',
+        'course__course_name'
     )
-
 
 # 7. STUDENT FEE ADMIN
 
@@ -180,8 +176,6 @@ class StudentFeeAdmin(admin.ModelAdmin):
         'payment_status'
     )
 
-    # Prevent changing existing fee assignment
-
     def get_readonly_fields(self, request, obj=None):
 
         readonly = list(
@@ -189,98 +183,12 @@ class StudentFeeAdmin(admin.ModelAdmin):
         )
 
         if obj:
-
             readonly.extend([
                 'student',
                 'fee_structure'
             ])
 
         return readonly
-
-    # Custom AJAX URL
-
-    def get_urls(self):
-
-        urls = super().get_urls()
-
-        custom_urls = [
-            path(
-                'fee-structure-options/',
-                self.admin_site.admin_view(
-                    self.fee_structure_options
-                ),
-                name='collegeapp_studentfee_fee_structure_options'
-            ),
-        ]
-
-        return custom_urls + urls
-
-    # Return fee structures based on student's course
-
-    def fee_structure_options(self, request):
-
-        student_id = request.GET.get('student_id')
-
-        fee_structures = []
-
-        if student_id:
-
-            student = Student.objects.filter(
-                pk=student_id
-            ).first()
-
-            if student:
-
-                fee_structures = list(
-                    FeeStructure.objects.filter(
-                        course_id=student.course_id
-                    ).order_by(
-                        'fee_name'
-                    ).values(
-                        'id',
-                        'fee_name',
-                        'academic_year',
-                        'amount'
-                    )
-                )
-
-        return JsonResponse({
-            'fee_structures': fee_structures
-        })
-
-    # Add AJAX URL to student dropdown
-
-    def formfield_for_foreignkey(
-        self,
-        db_field,
-        request,
-        **kwargs
-    ):
-
-        field = super().formfield_for_foreignkey(
-            db_field,
-            request,
-            **kwargs
-        )
-
-        if db_field.name == 'student' and field:
-
-            field.widget.attrs[
-                'data-fee-structures-url'
-            ] = reverse(
-                'admin:collegeapp_studentfee_fee_structure_options'
-            )
-
-        return field
-
-    # Load JavaScript
-
-    class Media:
-
-        js = (
-            'admin/js/student_fee.js',
-        )
-
 
 # 8. FEE PAYMENT ADMIN
 
@@ -303,15 +211,17 @@ class FeePaymentAdmin(admin.ModelAdmin):
 
     search_fields = (
         'transaction_id',
-        'student_fee__student__full_name'
+        'student_fee__student__full_name',
+        'student_fee__student__admission_number'
     )
 
-    # Existing payment records cannot be edited
+    date_hierarchy = 'payment_date'
+
+    # Existing payment records cannot be edited.
 
     def get_readonly_fields(self, request, obj=None):
 
         if obj:
-
             return [
                 field.name
                 for field in self.model._meta.fields
@@ -322,7 +232,7 @@ class FeePaymentAdmin(admin.ModelAdmin):
             obj
         )
 
-    # Prevent payment deletion
+    # Payment records cannot be deleted.
 
     def has_delete_permission(self, request, obj=None):
 

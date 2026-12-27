@@ -1,16 +1,19 @@
+{% load static %}
 <!doctype html>
 <html>
   <head>
     <title>Create Teacher</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
-  <body>
+
+  <body class="form-page">
     <h2>Create Teacher Account</h2>
 
     {% if messages %} {% for message in messages %}
     <p>{{ message }}</p>
     {% endfor %} {% endif %}
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
       {% csrf_token %} {{ form.as_p }}
 
       <button type="submit">Create Teacher</button>

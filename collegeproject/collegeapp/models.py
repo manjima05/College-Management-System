@@ -7,9 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Sum
 from django.utils import timezone
 
-# ==============================
 # 1. DEPARTMENT MODEL
-# ==============================
 
 class Department(models.Model):
 
@@ -25,9 +23,7 @@ class Department(models.Model):
     def __str__(self):
         return self.department_name
 
-# ==============================
 # 2. COURSE MODEL
-# ==============================
 
 class Course(models.Model):
 
@@ -76,9 +72,7 @@ class Course(models.Model):
     def __str__(self):
         return self.course_name
 
-# ==============================
 # 3. STUDENT MODEL
-# ==============================
 
 class Student(models.Model):
 
@@ -199,9 +193,7 @@ class Student(models.Model):
     def __str__(self):
         return self.full_name
 
-# ==============================
 # 4. TEACHER MODEL
-# ==============================
 
 class Teacher(models.Model):
 
@@ -282,9 +274,7 @@ class Teacher(models.Model):
     def __str__(self):
         return self.full_name
 
-# ==============================
 # 5. ATTENDANCE MODEL
-# ==============================
 
 class Attendance(models.Model):
 
@@ -362,9 +352,7 @@ class Attendance(models.Model):
             f'{self.date} - {self.status}'
         )
 
-# ==============================
 # 6. FEE STRUCTURE MODEL
-# ==============================
 
 class FeeStructure(models.Model):
 
@@ -420,9 +408,7 @@ class FeeStructure(models.Model):
     def __str__(self):
         return f'{self.course.course_name} - {self.fee_name}'
 
-# ==============================
 # 7. STUDENT FEE MODEL
-# ==============================
 
 class StudentFee(models.Model):
 
@@ -544,9 +530,7 @@ class StudentFee(models.Model):
             f'{self.fee_structure.fee_name}'
         )
 
-# ==============================
 # 8. FEE PAYMENT MODEL
-# ==============================
 
 class FeePayment(models.Model):
 

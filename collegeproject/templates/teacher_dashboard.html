@@ -1,9 +1,12 @@
+{% load static %}
 <!doctype html>
 <html>
   <head>
     <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
-  <body>
+
+  <body class="teacher-dashboard">
     <h2>Welcome, {{ teacher.full_name }}</h2>
 
     {% if messages %} {% for message in messages %}
@@ -18,7 +21,6 @@
       alt="Teacher Profile Photo"
       width="150"
       height="150"
-      style="object-fit: cover"
     />
     {% else %}
     <p>No profile photo uploaded.</p>
@@ -35,11 +37,11 @@
 
     <h3>Attendance Management</h3>
 
-    <a href="{% url 'mark_attendance' %}"> Mark Student Attendance </a>
+    <a href="{% url 'mark_attendance' %}">Mark Student Attendance</a>
 
     <h3>Edit Profile</h3>
 
-    <a href="{% url 'teacher_profile_edit' %}"> Edit My Profile </a>
+    <a href="{% url 'teacher_profile_edit' %}">Edit My Profile</a>
 
     <h3>Logout</h3>
 
